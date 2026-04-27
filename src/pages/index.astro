@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import FormspreeForm from '../components/FormspreeForm.astro';
+
+const title = 'Andrea Delaine: Entrepreneur & Visionary';
+const description =
+  'Helping people succeed with clarity, encouragement, and practical momentum—one bright idea at a time.';
+
+const heroVideoSrc = `${import.meta.env.BASE_URL}Hero.mp4`;
+const heroImageSrc = `${import.meta.env.BASE_URL}Hero.jpg`;
+const midpageImageSrc = `${import.meta.env.BASE_URL}MidPage.jpg`;
+---
+
+<BaseLayout {title} {description}>
+  <SiteHeader />
+  <main>
+    <section class="hero">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          class="hero__fallback-img"
+          src={heroImageSrc}
+          alt=""
+          width="2400"
+          height="1350"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <video
+          class="hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={heroImageSrc}
+        >
+          <source src={heroVideoSrc} type="video/mp4" />
+        </video>
+      </div>
+      <div class="u-container hero__content reveal">
+        <h1>Bright ideas deserve a real path forward</h1>
+        <p class="hero__lede">
+          I love helping people succeed—turning big vision into clear next steps, and creating the
+          confidence to move forward with momentum.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--elevated">
+      <div class="u-container section-split">
+        <div class="section__intro reveal">
+          <h2>Clarity, courage, and consistent progress</h2>
+          <p>
+            Whether you are growing a business, starting something brand new, or reinventing your
+            next chapter, you do not have to do it alone. I am here to help you simplify what is
+            overwhelming and build a plan you can actually follow.
+          </p>
+          <ul class="bullets">
+            <li>Vision to action: turn possibilities into practical next steps</li>
+            <li>Support that feels human: encouragement, accountability, and honest guidance</li>
+            <li>Momentum that lasts: small wins that compound over time</li>
+          </ul>
+        </div>
+        <figure class="section__figure reveal">
+          <img
+            src={midpageImageSrc}
+            alt="A bright, colorful abstract placeholder image"
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="u-container">
+        <div class="contact-panel reveal">
+          <div class="contact-panel__grid">
+            <div>
+              <h2>Tell me what you are reaching for</h2>
+              <p>
+                Share what you want to change, create, or grow. I will help you find the clearest
+                next step—and then the next one after that.
+              </p>
+            </div>
+            <FormspreeForm
+              formAction="https://formspree.io/f/xyklarlq"
+              formId="main-contact-form"
+              heading="Send a note"
+              intro=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
