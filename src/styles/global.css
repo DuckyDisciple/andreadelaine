@@ -174,12 +174,25 @@ a:hover {
 @media (min-width: 768px) {
   .site-header__inner {
     padding-inline: var(--space-md);
+    justify-content: space-between;
+  }
+
+  .site-header__brand {
+    justify-content: flex-start;
+    width: fit-content;
+  }
+
+  .site-header__logo {
+    object-position: left center;
   }
 }
 
 .site-header__brand {
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
   line-height: 0;
   text-decoration: none;
 }
@@ -187,6 +200,10 @@ a:hover {
 .site-header__brand:hover {
   opacity: 0.92;
   text-decoration: none;
+}
+
+.site-header__brand picture {
+  display: block;
 }
 
 .site-header__logo {
@@ -205,6 +222,28 @@ a:hover {
   flex-shrink: 0;
   text-transform: uppercase;
   letter-spacing: 0.2em;
+}
+
+@media (max-width: 767px) {
+  .site-header__inner {
+    justify-content: center;
+  }
+
+  .site-header__tag {
+    display: none;
+  }
+
+  .site-header__brand {
+    width: 100%;
+  }
+
+  .site-header__logo {
+    height: auto;
+    max-height: 64px;
+    max-width: min(22rem, 86vw);
+    margin-inline: auto;
+    object-position: center;
+  }
 }
 
 .hero {

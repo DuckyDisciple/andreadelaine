@@ -1,19 +1,23 @@
 ---
 const home = import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL;
-const logoSrc = `${import.meta.env.BASE_URL}LogoHorizontal.svg`;
+const logoHorizontalSrc = `${import.meta.env.BASE_URL}LogoHorizontal.svg`;
+const logoMobileSrc = `${import.meta.env.BASE_URL}LogoStack.png`;
 ---
 
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href={home}>
-      <img
-        class="site-header__logo"
-        src={logoSrc}
-        alt="Andrea Delaine"
-        width="336"
-        height="111"
-        decoding="async"
-      />
+      <picture>
+        <source media="(max-width: 767px)" srcset={logoMobileSrc} />
+        <img
+          class="site-header__logo"
+          src={logoHorizontalSrc}
+          alt="Andrea Delaine"
+          width="336"
+          height="111"
+          decoding="async"
+        />
+      </picture>
     </a>
     <span class="site-header__tag">Entrepreneur / Visionary</span>
   </div>
